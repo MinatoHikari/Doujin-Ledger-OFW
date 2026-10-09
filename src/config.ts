@@ -124,8 +124,8 @@ export const SIDEBAR: SidebarItem[] = [
 ];
 
 export const LastestRelease = {
-  url: "https://openlist.ztzl.moe/d/tianyi/doujin-ledger-4.2.1.apk?sign=TpxJXGbASj2PHKtKz00Y55yO-BsihZDaf0PQFnFAvPs=:0",
-  version: "4.2.1",
+  url: "https://openlist.ztzl.moe/d/tianyi/doujin-ledger-4.3.0.apk?sign=ikEb3C29tfFKmKHg3Ll4QOByJL9bEd_N1EjAvh2Su0o=:0",
+  version: "4.3.0",
 };
 
 /**
@@ -139,5 +139,5 @@ export const LastestRelease = {
  * （0.4.0 → 0.4.1）App 才会提示；只改 build 号（0.4.0+8）不会提示。
  */
 export const TestFlightRelease = {
-  version: "0.5.0",
+  version: "0.6.0",
 };

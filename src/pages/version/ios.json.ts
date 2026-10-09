@@ -1,5 +1,5 @@
 import { LastestRelease, TestFlightRelease } from "../../config";
-import { getVersionLog } from "../../config/versionLog";
+import { getIosVersionLog, getVersionLog } from "../../config/versionLog";
 
 // endpoint https://docs.astro.build/en/guides/endpoints/
 
@@ -13,10 +13,10 @@ import { getVersionLog } from "../../config/versionLog";
 // 所以这里只给「营销版本 + 更新内容」。注意 iOS 只拿得到 CFBundleShortVersionString，
 // 所以 version 写营销版本（0.4.2），不要带 +build。
 export async function GET({ params, request }) {
-  // 版本日志里通常只记 x.y.z（iOS 版本号带 +build），查不到就回退到安卓最新那一条，
-  // 免得弹窗里一条更新内容都没有
+  // iOS 有自己的一份日志（iosVersionLogs），与安卓分开维护；查不到再回退到安卓
+  // 最新那一条，免得弹窗里一条更新内容都没有
   const versionLog =
-    getVersionLog(TestFlightRelease.version) ??
+    getIosVersionLog(TestFlightRelease.version) ??
     getVersionLog(LastestRelease.version);
   return new Response(
     JSON.stringify({

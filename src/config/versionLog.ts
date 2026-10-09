@@ -6,6 +6,18 @@ export interface VersionLog {
 
 export const versionLogs: VersionLog[] = [
   {
+    version: "4.3.0",
+    date: "2026/10/09",
+    changes: [
+      "标签支持手动拖拽排序（商品 → 标签管理），排序会随商品同步与导入包一并同步",
+      "新单据页右上角改为下拉菜单，含「优惠管理」与「快捷补货」",
+      "新增快捷补货：按「当前库存少于」阈值一键给库存加定量，或勾选后指定商品补货（可按名称 / 标签筛选）",
+      "数据库支持整库重置、复制当前库、删除已有库",
+      "新增主题配色预设",
+      "修复了部分情况下检测不到版本更新的问题",
+    ],
+  },
+  {
     version: "4.2.1",
     date: "2026/10/03",
     changes: [
@@ -364,4 +376,27 @@ export const versionLogs: VersionLog[] = [
 // 根据版本号获取版本日志
 export function getVersionLog(version: string): VersionLog | undefined {
   return versionLogs.find((log) => log.version === version);
+}
+
+/**
+ * iOS（TestFlight）专用更新日志：与安卓 versionLogs 分开维护，**不要**把 iOS 版本号
+ * 写进上面的 versionLogs（那是安卓的版本历史，`版本历史` 页面会渲染它全部条目）。
+ */
+export const iosVersionLogs: VersionLog[] = [
+  {
+    version: "0.6.0",
+    date: "2026/10/09",
+    changes: [
+      "标签支持手动拖拽排序（商品页 → 标签管理），排序会随商品同步与导入包一并同步",
+      "新单据页右上角改为下拉菜单，含「优惠管理」与「快捷补货」",
+      "新增快捷补货：按「当前库存少于」阈值一键给库存加定量，或勾选后指定商品补货（可按名称 / 标签筛选）",
+      "数据库支持整库重置、复制当前库、删除已有库",
+      "新增主题配色预设",
+    ],
+  },
+];
+
+// 根据版本号获取 iOS 版本日志
+export function getIosVersionLog(version: string): VersionLog | undefined {
+  return iosVersionLogs.find((log) => log.version === version);
 }
