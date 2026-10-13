@@ -124,8 +124,8 @@ export const SIDEBAR: SidebarItem[] = [
 ];
 
 export const LastestRelease = {
-  url: "https://openlist.ztzl.moe/d/tianyi/doujin-ledger-4.4.0.apk?sign=bPImi8M5lBETknKECiykQ0ny4XmbvTdbWgdWF_6UhFs=:0",
-  version: "4.4.0",
+  url: "https://openlist.ztzl.moe/d/tianyi/doujin-ledger-4.5.0.apk?sign=x7RAcTRLCvy0lApfxiOzKCKe53yG1rk4vC2nMk_wVg8=:0",
+  version: "4.5.0",
 };
 
 /**
