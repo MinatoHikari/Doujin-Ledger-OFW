@@ -1,0 +1,90 @@
+---
+import { LastestRelease } from "../../config";
+
+// 固定下载入口：/download/latest
+// 发布新版本时只更新 config.ts 的 LastestRelease，本站点重新构建后，
+// 这个固定地址就会跳到最新 APK；二维码 / 主页按钮无需跟着版本变化。
+const targetUrl = LastestRelease.url;
+const version = LastestRelease.version;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta http-equiv="refresh" content={`0;url=${targetUrl}`} />
+    <title>正在打开豆津账本 v{version} 下载…</title>
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+      body {
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: #f8f1e7;
+        color: #4a2e2a;
+        font-family: "Hiragino Sans GB", "Heiti SC", "Microsoft YaHei", sans-serif;
+        text-align: center;
+      }
+      main {
+        width: min(100%, 420px);
+        padding: 32px 26px 28px;
+        background: #fffaf2;
+        border: 2px solid #e7c9b7;
+        border-radius: 20px;
+        box-shadow: 0 8px 0 rgba(126, 68, 56, 0.08);
+      }
+      img {
+        width: 72px;
+        height: 72px;
+        border-radius: 16px;
+        border: 3px solid #fff;
+        box-shadow: 0 3px 0 rgba(126, 68, 56, 0.14);
+      }
+      h1 {
+        margin: 16px 0 0;
+        font-size: 21px;
+        line-height: 1.45;
+      }
+      p {
+        margin: 12px 0 0;
+        font-size: 14px;
+        line-height: 1.7;
+        color: #7b5b50;
+      }
+      a {
+        color: #b14a68;
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .small {
+        margin-top: 18px;
+        font-size: 12px;
+        color: #a88274;
+      }
+    </style>
+    <script is:inline define:vars={{ targetUrl }}>
+      window.location.replace(targetUrl);
+    </script>
+  </head>
+  <body>
+    <main>
+      <img src="/appicon.png" width="72" height="72" alt="豆津账本" />
+      <h1>正在打开豆津账本 v{version} 下载…</h1>
+      <p>如果没有自动开始，请<a href={targetUrl}>点这里下载最新版本</a>。</p>
+      <p class="small">固定下载入口 · www.doujin-ledger.org/download/latest</p>
+    </main>
+  </body>
+</html>

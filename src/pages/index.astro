@@ -12,8 +12,15 @@ import WorldDown from "~icons/tabler/world-down";
 import Charge from "~icons/tabler/battery-vertical-charging";
 import QRCode from "qrcode";
 
+// 固定下载入口：每次发布只需更新 config.ts，主页按钮/二维码与扫码后的跳转目标都不用改
+const latestDownloadPath = "/download/latest";
+const latestDownloadUrl = new URL(
+  latestDownloadPath,
+  Astro.site ?? "https://www.doujin-ledger.org/"
+).toString();
+
 // 生成二维码 SVG
-const qrCodeSvg = await QRCode.toString(LastestRelease.url, {
+const qrCodeSvg = await QRCode.toString(latestDownloadUrl, {
   type: "svg",
   width: 200,
   margin: 2,
@@ -98,8 +105,7 @@ const { content = {}, canonicalURL } = Astro.props;
         <div class="mt-4 text-center">
           <a
             class="block md:inline-block"
-            href={LastestRelease.url}
-            download="豆津账本latest.apk"
+            href={latestDownloadPath}
           >
             <MainButton
               variant="primary"
